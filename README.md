@@ -1,42 +1,32 @@
-#  Bataille Navale — Jeu en Python
+# Bataille navale
 
-Cette version a été développé avec une **architecture orientée objet**. 
-Le joueur affronte une **flotte de bateaux cachés** sur une grille (10x10) et doit les **couler** en devinant leurs positions.
+Jeu de bataille navale en console, en Python. Le but est de couler les cinq bateaux d’une flotte cachée sur une grille de 10 × 10.
 
-###  Fonctionnalités
+## Installation
 
-- Grille de jeu **Interactive** en console.
-- **Système de tir** avec **vérification des coordonnées**.
-- **Détection** des **touches** et des **bateaux coulés**.
-- **Affichage dynamique de la grille** après chaque tir.
-- **Architecture modulaire** avec classes *Boats, Grid, Game*
+Python 3 et pandas sont nécessaires. Depuis la racine du dépôt, dans un environnement virtuel activé :
 
-### Structure du projet
-- **main.py** : Point d'entrée du jeu.
-- **game.py** : Logique principale du jeu.
-- **grid.py** : Classe de la grille du jeu.
-- **boats.py** : Classe représentant les bateaux.
-- **README.md** : Documentation du projet.
+```bash
+python -m pip install pandas
+python main.py
+```
 
-### Pour lancer le jeu
-- Assurez-vous d’avoir **Python 3** installé.
-- ainsi que la **bibliothèque pandas** :
+## Comment jouer
 
-      pip install pandas
-- Puis exécutez :
+- Saisissez une coordonnée, par exemple `B2` ou `J10`. Les colonnes vont de `A` à `J` et les lignes de `1` à `10`.
+- Les tirs déjà joués sont refusés. Après chaque nouveau tir, la grille et le nombre de bateaux restants sont affichés.
+- Saisissez `quit` pour quitter. Ne validez pas une saisie vide : la version actuelle ne la gère pas.
 
-        python main.py
+| Symbole | Signification |
+| --- | --- |
+| `~` | Case non jouée |
+| `X` | Bateau touché |
+| `O` | Tir manqué |
+| `█` | Bateau coulé |
 
-### Règles du jeu
-- La **grille** est de taille **10x10**, avec des **colonnes de A à J** et des **lignes de 1 à 10**.
-- Saisissez une coordonnée come B2 ou J10 pour faire feu.
-- Vous pouvez quitter à tout moment avec 'quit'.
-- Les symboles sur la grille :
-  - **~** : case non jouée
-  - **X** : touche sur un bateau
-  - **O** : tir manqué
+## Structure
 
-### Architecture orientée objet
-- *Boats* : gère les positions, les touches et la détection de bateau coulé.
-- *Grid* : crée et met à jour la grille de jeu.
-- *Game* : boucle principale, gestions des tirs et de la condition de victoire.
+- [`main.py`](main.py) démarre la partie.
+- [`game.py`](game.py) gère les tirs, la victoire et le placement fixe des bateaux.
+- [`grid.py`](grid.py) représente la grille avec un `DataFrame` pandas.
+- [`boats.py`](boats.py) suit les touches reçues par chaque bateau.
